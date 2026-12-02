@@ -90,8 +90,10 @@ def run_personal(path, model_path=None, out_dir=REPO_ROOT / "outputs" / "persona
         l2i = {r: i for i, r in enumerate(labels)}
         yp = meta["region_label"].map(l2i).values
         table = []
+        per_model = pd.DataFrame({"id": meta["id"], "dish": meta["dish_name"], "true": meta["region_label"]})
         for name, (clf, mods) in bundle["models"].items():
             pp = clf.predict(np.hstack([feats[m] for m in mods]).astype("float32"))
+            per_model[name] = [labels[int(i)] for i in pp]
             pub = bundle["public_test"].get("MLP: " + name, {})
             table.append(dict(model=name, public_test_macroF1=pub.get("macro_f1"), public_test_acc=pub.get("accuracy"),
                               personal_macroF1=round(f1_score(yp, pp, average="macro", labels=sorted(set(yp)),
@@ -100,12 +102,14 @@ def run_personal(path, model_path=None, out_dir=REPO_ROOT / "outputs" / "persona
         if "baseline_b" in bundle:   # TF-IDF + LogReg text baseline on the same personal rows
             tfidf, lr_b = bundle["baseline_b"]
             pp = lr_b.predict(tfidf.transform([make_text(a, b) for a, b in zip(meta["dish_name"], meta["ingredients"])]))
+            per_model["B: TF-IDF + LogReg (text only)"] = [labels[int(i)] for i in pp]
             pub = bundle["public_test"].get("B: TF-IDF + LogReg (text only)", {})
             table.append(dict(model="B: TF-IDF + LogReg (text only)", public_test_macroF1=pub.get("macro_f1"),
                               public_test_acc=pub.get("accuracy"),
                               personal_macroF1=round(f1_score(yp, pp, average="macro", labels=sorted(set(yp)),
                                                               zero_division=0), 3),
                               personal_acc=round(accuracy_score(yp, pp), 3)))
+        per_model.to_csv(out_dir / "per_model_predictions.csv", index=False)   # one column per model
         gap = pd.DataFrame(table)
         gap["acc_gap"] = (gap["public_test_acc"] - gap["personal_acc"]).round(3)
         gap.to_csv(out_dir / "public_vs_personal.csv", index=False)

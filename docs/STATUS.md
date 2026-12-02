@@ -11,18 +11,13 @@ Labels: COMPLETE = done; VERIFIED = done and checked by running it; INCOMPLETE =
 - INCOMPLETE: verification on a second physical machine. A teammate should follow README section 5 and record the result here.
 - COMPLETE: README (setup, commands, results, known issues), `scripts/data_audit.py`, `scripts/robustness.py`.
 
-## Personal test data
-- BLOCKED: 0 of 10-20 photos collected. Plan with an Aga's order list and the remaining regions: `docs/PERSONAL_TEST_PLAN.md`.
-- COMPLETE: template, consent README (its TODO lines must be filled by the people who took the photos), validator, zip builder.
+## Test data
+- INCOMPLETE (requirement not met): no self-collected photos. Substitute: 13 photos from Aga's Restaurant's website, disclosed in `personal_test/README.md`; images git-ignored, shipped only in `personal_test.zip`.
+- VERIFIED: `personal_test.zip` validates; the harness ran on it (`outputs/personal/`): fusion 0.308 accuracy, Baseline B 0.846.
 
 ## Report and presentation
-- COMPLETE: report (5 pages) and final slides with speaker notes, built from `outputs/`. The personal-results parts say PENDING until the harness has run; rebuild them after the run.
+- COMPLETE: report (5 pages) and final slides with speaker notes, built from `outputs/`, including the external-set results and disclosure.
 - INCOMPLETE: individual contributions on the team slide (each member must confirm their own line).
 
-## After the photos exist
-```bash
-python -m recipe_region.personal validate personal_test/
-python -m recipe_region.personal zip personal_test/ personal_test.zip
-python -m recipe_region.harness personal_test.zip
-```
-Then commit `personal_test/` and `outputs/personal/`, and rebuild the report and slides.
+## Push
+Perry's account is read-only on GitHub; the repo owner pulls `final-submission.bundle` and pushes.

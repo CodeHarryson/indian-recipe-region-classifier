@@ -1,7 +1,7 @@
 # Personal test set plan (10-20 dishes)
 
-**Status (Dec 1, 2026): 0 photos collected. This is the one blocker left for the final submission.**
-Everything else (model, harness, report tables) reruns automatically once the photos exist.
+**Status (Dec 1, 2026): no team photos were taken. A disclosed substitute of 13 Aga's Restaurant website photos is in
+`personal_test/` (see its README). If team photos are taken later, replace the images and meta.csv rows and rerun.**
 
 ## Rules (the professor checks these)
 1. **We take every photo ourselves**, of food we ordered or cooked. No images from menus, websites or apps.

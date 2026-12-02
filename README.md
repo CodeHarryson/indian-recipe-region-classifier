@@ -119,10 +119,14 @@ Data reduction (`python scripts/data_audit.py`, writes `outputs/data_audit.json`
 4,466 rows → −929 no region (874 plain "Indian") → −1,567 no matching photo → −235 duplicate photo → **1,735 usable**
 (South 734, North 526, West 306, East 145, Other 24).
 
-Personal-set results: `outputs/personal/` after `python -m recipe_region.harness personal_test.zip` (photos not collected yet).
+External-set results (13 restaurant-website photos, not team photos): `outputs/personal/`. Fusion MLP 0.308 accuracy
+(macro F1 0.333), text-only MLP 0.154, Baseline B 0.846 (macro F1 0.811). Our menu-style ingredient text is much
+shorter than the training text (median 11 vs. 75 words), which is the likely cause (`outputs/personal/text_shift.json`).
 
 ## Known issues
-- **Personal test photos are not collected yet** (`personal_test/` is a template). See `docs/PERSONAL_TEST_PLAN.md`.
+- **The test set is not self-collected.** `personal_test/` holds 13 photos from Aga's Restaurant's website (Houston),
+  disclosed in `personal_test/README.md`; the images are git-ignored (the restaurant owns them) and ship only in
+  `personal_test.zip`. External results: fusion 0.308 accuracy, Baseline B 0.846 (`outputs/personal/`).
 - Fixed: photo matching broke ties in Python's random set order, so the usable count changed per run (1,744-1,755).
   It is now deterministic (1,735). Milestone 2 numbers (1,749 recipes) are not reproducible for that reason.
 - Photo matching tries the file at the expected position first and accepts it at 3-of-5 shared name words, so some
