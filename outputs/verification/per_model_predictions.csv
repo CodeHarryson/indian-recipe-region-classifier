@@ -1,0 +1,18 @@
+id,dish,true,All three (image+text+tabular),Drop image,Drop text,Drop tabular,Image only,Text only,B: TF-IDF + LogReg (text only)
+1,Butter Chicken (Murgh Makhani),North,West,West,West,West,North,West,North
+2,Chole Bhature,North,North,North,North,Other,North,Other,North
+3,Palak Paneer,North,West,West,South,West,West,West,North
+4,Rajma Chawal,North,West,South,East,West,East,West,North
+5,Chicken Chettinad,South,South,South,East,South,South,South,South
+6,Idli Sambar,South,South,South,South,South,South,South,South
+7,Masala Dosa,South,South,South,South,South,South,West,South
+8,Aloo Posto,East,East,East,West,East,South,East,East
+9,Litti Chokha,East,West,West,North,West,South,West,East
+10,Macher Jhol,East,East,East,East,East,East,East,East
+11,Mishti Doi,East,North,East,North,West,North,East,East
+12,Dhokla,West,West,West,West,West,North,West,West
+13,Misal Pav,West,West,West,North,West,North,West,West
+14,Pav Bhaji,West,West,West,North,West,North,West,North
+15,Vada Pav,West,West,West,West,West,North,West,South
+16,Paneer Tikka Pizza,Other,North,East,North,Other,North,West,North
+17,Tandoori Paneer Pasta,Other,East,East,Other,East,East,East,North

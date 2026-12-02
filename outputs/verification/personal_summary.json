@@ -1,0 +1,12 @@
+{
+  "n_samples": 17,
+  "headline_model": "All three (image+text+tabular)",
+  "personal_accuracy": 0.5882352941176471,
+  "per_region_counts": {
+    "North": 4,
+    "East": 4,
+    "West": 4,
+    "South": 3,
+    "Other": 2
+  }
+}
