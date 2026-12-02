@@ -72,6 +72,14 @@ The harness runs `predict_multimodal()` on every dish and writes `outputs/person
 `personal_predictions.csv` (one row per dish), `public_vs_personal.csv` (every ablation model and Baseline B: public test macro F1 and accuracy
 next to personal macro F1, accuracy and gap), `personal_summary.json`. Zip format and consent notes: `personal_test/README.md`.
 
+## Demo in Google Colab
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CodeHarryson/indian-recipe-region-classifier/blob/demo-data/notebooks/demo_colab.ipynb)
+
+`notebooks/demo_colab.ipynb` clones this repo, installs the two packages Colab lacks, asks you to upload
+`personal_test.zip` (the test images are not in git), then runs `predict_multimodal()` and the harness with the photos
+shown inline. Run the two setup cells a few minutes early (encoder download about 650 MB). After the PR is merged,
+change `demo-data` to `main` in the link. `notebooks/demo_final.ipynb` is the same demo for a local install.
+
 ## 5. Verify on another machine (teammate checklist, about 10 minutes)
 ```bash
 git clone https://github.com/CodeHarryson/indian-recipe-region-classifier.git
