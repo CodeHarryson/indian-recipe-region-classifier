@@ -1,6 +1,6 @@
 # Demo / verification set (17 labeled dishes)
 
-CIS 4397 Final Project. Photos assembled and owned by CodeHarryson (`image_source`, `photo_owner` in `meta.csv`).
+CIS 4397 Final Project. Photos from the team collection (`image_source`, `photo_owner` in `meta.csv`).
 
 **Purpose:** reference photos for the live demo. The model matches an input photo against these 17 images
 (`recipe_region/lookup.py`), then reads that dish's recipe details from `meta.csv` and runs `predict_multimodal()`.
