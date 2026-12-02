@@ -19,5 +19,5 @@ Labels: COMPLETE = done; VERIFIED = done and checked by running it; INCOMPLETE =
 - COMPLETE: report (5 pages) and final slides with speaker notes, built from `outputs/`, including the external-set results and disclosure.
 - INCOMPLETE: individual contributions on the team slide (each member must confirm their own line).
 
-## Push
-Perry's account is read-only on GitHub; the repo owner pulls `final-submission.bundle` and pushes.
+## GitHub
+All changes are in PR #2 (branch `demo-data` -> `main`). Merge it before submitting so the GitHub link shows the final code.
