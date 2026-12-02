@@ -6,7 +6,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MODEL_PATH = REPO_ROOT / "models" / "region_model.joblib"
 DEFAULT_MODEL_NAME = "All three (image+text+tabular)"
 
-KAGGLE_SLUG = "campusx/5000-indian-cuisines-datasetwith-images"  # verify against the Kaggle URL
+KAGGLE_SLUG = "campusx/5000-indian-cuisines-datasetwith-images"
 
 REGIONS = ["North", "South", "East", "West", "Other"]
 

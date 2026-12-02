@@ -1,9 +1,9 @@
+.venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 cache/
 data/
-outputs/personal/*.tmp
 .ipynb_checkpoints/
 *.zip
 .DS_Store
