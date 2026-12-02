@@ -55,7 +55,7 @@ menu description plus our estimate; confirm against the actual dish when it arri
 | Harrison | TODO |
 
 ## Steps once the photos exist (about 10 minutes)
-1. Save photos as `personal_test/images/dish_01.jpg ...` (location data removed).
+1. Save photos as `personal_test/images/01_<dish_name>.jpg ...` (location data removed).
 2. Fill `personal_test/meta.csv` (one row per photo; columns in `personal_test/README.md`).
 3. Replace every `TODO` in `personal_test/README.md` (who, where, device, lighting, dates, label source, consent).
 4. Run:

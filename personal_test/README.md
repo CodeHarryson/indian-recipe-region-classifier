@@ -12,7 +12,7 @@ training data, and we report it as an external restaurant-photo test, not as per
 ## What is in this zip
 ```
 personal_test/
-  images/dish_01.jpg ... dish_13.jpg   13 photos, one dish each (re-encoded, max 1024 px; metadata removed)
+  images/01_daal_makhani.jpg ... 13_gobi_manchurian.jpg   13 photos, named by dish, one dish each (re-encoded, max 1024 px; metadata removed)
   meta.csv                             one row per photo
   README.md                            this file
 ```
