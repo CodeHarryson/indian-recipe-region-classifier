@@ -9,5 +9,3 @@ outputs/personal/*.tmp
 .DS_Store
 # The trained model (models/region_model.joblib) and outputs/*.csv are committed on purpose so a clean clone can run predict_multimodal().
 
-# external test photos belong to the restaurant: shared only inside personal_test.zip, not in the public repo
-personal_test/images/*.jpg

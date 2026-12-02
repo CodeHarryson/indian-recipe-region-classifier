@@ -16,8 +16,8 @@ personal_test/
   meta.csv                             one row per photo
   README.md                            this file
 ```
-The images are not committed to the public GitHub repository because the restaurant owns them; they are shared
-only inside this zip with the instructor.
+The photos belong to Aga's Restaurant. They are included only to evaluate this class project, credited here and with
+the source page of each photo in `meta.csv`.
 
 ## How the rows were made
 - `dish_name`: as written on the menu.

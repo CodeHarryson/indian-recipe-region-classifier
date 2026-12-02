@@ -12,7 +12,7 @@ Labels: COMPLETE = done; VERIFIED = done and checked by running it; INCOMPLETE =
 - COMPLETE: README (setup, commands, results, known issues), `scripts/data_audit.py`, `scripts/robustness.py`.
 
 ## Test data
-- INCOMPLETE (requirement not met): no self-collected photos. Substitute: 13 photos from Aga's Restaurant's website, disclosed in `personal_test/README.md`; images git-ignored, shipped only in `personal_test.zip`.
+- INCOMPLETE (requirement not met): no self-collected photos. Substitute: 13 photos from Aga's Restaurant's website, disclosed in `personal_test/README.md`; photos in `personal_test/images/`, credited, with source pages in `meta.csv`.
 - VERIFIED: `personal_test.zip` validates; the harness ran on it (`outputs/personal/`): fusion 0.308 accuracy, Baseline B 0.846.
 
 ## Report and presentation

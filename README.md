@@ -75,9 +75,9 @@ next to personal macro F1, accuracy and gap), `personal_summary.json`. Zip forma
 ## Demo in Google Colab
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CodeHarryson/indian-recipe-region-classifier/blob/demo-data/notebooks/demo_colab.ipynb)
 
-`notebooks/demo_colab.ipynb` clones this repo, installs the two packages Colab lacks, asks you to upload
-`personal_test.zip` (the test images are not in git), then runs `predict_multimodal()` and the harness with the photos
-shown inline. Run the two setup cells a few minutes early (encoder download about 650 MB). After the PR is merged,
+`notebooks/demo_colab.ipynb` clones this repo (test photos included), installs the two packages Colab lacks, then
+runs `predict_multimodal()` and the harness with the photos shown inline. Run the two setup cells a few minutes early
+(encoder download about 650 MB). After the PR is merged,
 change `demo-data` to `main` in the link. `notebooks/demo_final.ipynb` is the same demo for a local install.
 
 ## 5. Verify on another machine (teammate checklist, about 10 minutes)
@@ -133,8 +133,8 @@ shorter than the training text (median 11 vs. 75 words), which is the likely cau
 
 ## Known issues
 - **The test set is not self-collected.** `personal_test/` holds 13 photos from Aga's Restaurant's website (Houston),
-  disclosed in `personal_test/README.md`; the images are git-ignored (the restaurant owns them) and ship only in
-  `personal_test.zip`. External results: fusion 0.308 accuracy, Baseline B 0.846 (`outputs/personal/`).
+  disclosed in `personal_test/README.md`; the photos are in `personal_test/images/`, credited to the restaurant
+  with each source page in `meta.csv`. External results: fusion 0.308 accuracy, Baseline B 0.846 (`outputs/personal/`).
 - Fixed: photo matching broke ties in Python's random set order, so the usable count changed per run (1,744-1,755).
   It is now deterministic (1,735). Milestone 2 numbers (1,749 recipes) are not reproducible for that reason.
 - Photo matching tries the file at the expected position first and accepts it at 3-of-5 shared name words, so some
