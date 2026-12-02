@@ -76,7 +76,7 @@ next to personal macro F1, accuracy and gap), `personal_summary.json`. Zip forma
 ```bash
 git clone https://github.com/CodeHarryson/indian-recipe-region-classifier.git
 cd indian-recipe-region-classifier
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scriptsctivate
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt pytest
 python -m pytest -q tests                              # expect: 4 passed
 python predict_multimodal.py --image <any food photo> --name "Masala Dosa" --ingredients "rice, urad dal, potato" --course "South Indian Breakfast" --diet Vegetarian --total-min 45
