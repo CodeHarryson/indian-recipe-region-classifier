@@ -26,7 +26,6 @@ python -m recipe_region.harness personal_test/         # the whole test set; res
 ```
 Python 3.10 or newer. The first prediction downloads CLIP and MiniLM from Hugging Face (about 650 MB). A GPU is optional.
 The prediction prints a region, a confidence and five probabilities (Chicken 65: South, 0.908).
-Or skip the install and use the [Colab notebook](#demo-in-google-colab).
 
 ## 1. Train on the real data (optional)
 ```bash
@@ -65,13 +64,6 @@ The harness runs `predict_multimodal()` on every dish and writes `outputs/person
 ablation model and Baseline B: public test macro F1 and accuracy next to test-set macro F1, accuracy and gap) and
 `personal_summary.json`. Collection notes: `personal_test/README.md`.
 
-## Demo in Google Colab
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CodeHarryson/indian-recipe-region-classifier/blob/main/notebooks/demo_colab.ipynb)
-
-`notebooks/demo_colab.ipynb` clones this repo (test photos included), installs the two packages Colab lacks, then runs
-`predict_multimodal()`, the photo lookup and the harness with the photos shown inline. Run the two setup cells a few
-minutes early (encoder download about 650 MB).
-`notebooks/demo_final.ipynb` is the same demo for a local install (run it from the repo with the `.venv` kernel).
 
 ## 4. Demo lookup (`demo_verification/`)
 `demo_verification/` holds 17 labeled reference photos (4 North, 3 South, 4 East, 4 West, 2 Other) with a `meta.csv` of recipe
@@ -98,7 +90,7 @@ A different photo of the same dish usually gets `matched: False`. The row's `reg
 | `outputs/` | every result file used in the report: public split, `personal/` (test set), `verification/` (demo set) |
 | `personal_test/` | the test set: 13 restaurant-website photos, `meta.csv`, collection README |
 | `demo_verification/` | 17 labeled reference photos + `meta.csv` for the demo lookup |
-| `notebooks/` | `demo_colab.ipynb` (Google Colab demo), `demo_final.ipynb` (same demo, local) |
+| `notebooks/` | `demo_final.ipynb` (live demo, local install: run it from the repo with the `.venv` kernel) |
 | `scripts/` | `data_audit.py` (filter counts), `robustness.py` (5-split ablation, leakage check) |
 | `tests/` | offline smoke tests (stand-in encoders, synthetic data) |
 
@@ -130,7 +122,7 @@ shorter than the training text (median 11 vs. 75 words), which is the likely cau
 
 ## Verification
 - Tested from scratch: a fresh clone in a new virtual environment (Windows 11, Python 3.13) installs, passes the tests and
-  predicts from the committed model; the Colab notebook runs end to end on Linux (Python 3.12, pandas 2.2).
+  predicts from the committed model.
 - Retraining on the real data twice gives identical results.
 - Across operating systems the CLIP image features differ in the last decimal places, so a borderline image-only
   prediction can flip: on Linux, Rasmalai's image-only prediction is South instead of North (image-only macro F1 on the
