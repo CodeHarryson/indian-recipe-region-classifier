@@ -1,6 +1,6 @@
-numpy>=1.24
+numpy>=2.0
 pandas>=2.0
-scikit-learn>=1.3
+scikit-learn==1.9.1   # pinned: models/region_model.joblib was saved with this version
 joblib>=1.3
 pillow>=10.0
 torch>=2.1

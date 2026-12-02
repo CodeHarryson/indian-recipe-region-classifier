@@ -1,0 +1,21 @@
+csv rows 4466 | image files 4466 | offset 1 | matched 2469 | dup photos dropped 235 | usable 1735
+classes: ['North', 'South', 'East', 'West', 'Other'] {'South': np.int64(734), 'North': np.int64(526), 'West': np.int64(306), 'East': np.int64(145), 'Other': np.int64(24)}
+A: majority class                  val   macro-F1 0.119  acc 0.423
+B: TF-IDF + LogReg (text only)     val   macro-F1 0.796  acc 0.769
+Tabular only (LogReg)              val   macro-F1 0.291  acc 0.354
+A: majority class                  test  macro-F1 0.119  acc 0.421
+B: TF-IDF + LogReg (text only)     test  macro-F1 0.614  acc 0.793
+Tabular only (LogReg)              test  macro-F1 0.334  acc 0.429
+MLP: All three (image+text+tabular) val   macro-F1 0.673  acc 0.746
+MLP: All three (image+text+tabular) test  macro-F1 0.530  acc 0.713
+MLP: Drop image                    val   macro-F1 0.648  acc 0.719
+MLP: Drop image                    test  macro-F1 0.582  acc 0.751
+MLP: Drop text                     val   macro-F1 0.405  acc 0.438
+MLP: Drop text                     test  macro-F1 0.337  acc 0.471
+MLP: Drop tabular                  val   macro-F1 0.599  acc 0.708
+MLP: Drop tabular                  test  macro-F1 0.616  acc 0.716
+MLP: Image only                    val   macro-F1 0.361  acc 0.431
+MLP: Image only                    test  macro-F1 0.274  acc 0.391
+MLP: Text only                     val   macro-F1 0.663  acc 0.727
+MLP: Text only                     test  macro-F1 0.604  acc 0.736
+saved models\region_model.joblib

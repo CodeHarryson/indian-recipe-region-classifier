@@ -1,43 +1,39 @@
-# Personal test set: Indian dish region classifier
+# External test set: restaurant website photos (substitute for a personal set)
 
 CIS 4397 Final Project, Team: Zeina, Perry Takyi, Abdul, Nico, Harrison.
 
-**Status: TEMPLATE. Replace every `TODO` below once the photos are collected, then delete this line.**
+## Disclosure
+**These photos were NOT taken by the team.** The assignment asks for 10-20 samples we collect ourselves; we did not
+have time to photograph our own dishes, so this set uses 13 photos published on the menu pages of Aga's Restaurant,
+Houston (agasrestaurant.com, menus read and photos downloaded on Dec 1, 2026). The page each photo came from is in
+`meta.csv` (`image_source`). We use the set only to test the model on photos from a different source than the
+training data, and we report it as an external restaurant-photo test, not as personal data.
 
 ## What is in this zip
 ```
 personal_test/
-  images/dish_01.jpg ... dish_NN.jpg   (10-20 photos, one dish per photo)
+  images/01_daal_makhani.jpg ... 13_gobi_manchurian.jpg   13 photos, named by dish, one dish each (re-encoded, max 1024 px; metadata removed)
   meta.csv                             one row per photo
   README.md                            this file
 ```
-No audio and no photos of people are included, so the audio and face-data consent rules do not apply.
+The photos belong to Aga's Restaurant. They are included only to evaluate this class project, credited here and with
+the source page of each photo in `meta.csv`.
 
-## meta.csv columns
-| column | meaning |
-|---|---|
-| `id` | 1, 2, 3 ... |
-| `image_file` | file name inside `images/` |
-| `dish_name` | name of the dish as the cook or menu calls it |
-| `ingredients` | comma-separated ingredient list, written by us from the cook or the menu (not copied from the Kaggle dataset) |
-| `course` | use the same labels as the public dataset (Breakfast, Lunch, Dinner, Snack, Dessert ... see `outputs/summary.json`) |
-| `diet` | use the same labels as the public dataset (Vegetarian, Non Vegetarian ... see `outputs/summary.json`) |
-| `total_time_min` | total time in minutes (estimate from the cook or recipe) |
-| `n_ingredients` | count of items in `ingredients` (filled in automatically if left blank) |
-| `region_label` | `North`, `South`, `East`, `West` or `Other`, decided from the menu or the recipe source |
+## How the rows were made
+- `dish_name`: as written on the menu.
+- `ingredients`: written by us from the menu description; where the menu gives none (e.g. Mohanthal, Rasmalai) it is our
+  estimate of a typical recipe. Restaurant ingredient lists are estimates in every case.
+- `course`, `diet`: chosen from the public dataset's own vocabulary (e.g. "Main Course", "Non Vegeterian").
+- `total_time_min`: our estimate of a typical recipe time (the menu gives none).
+- `region_label`: decided **before** running the model, from the menu text when it states an origin (Daal Makhani
+  "Traditional North Indian", Aloo Choley "from Punjab, India", Paneer Makhani and Chicken Handi "A North Indian classic",
+  Bhel Puri "Bombay street snack") or from the dish's well-documented origin (Butter Chicken: Delhi; Chicken 65: Chennai;
+  Rasmalai: Bengal; Mohanthal: Gujarat). Indo-Chinese dishes are labelled Other, as the dataset does. Column
+  `label_source` records which.
+- Pakistani dishes on the menu (karahis, nihari, paya) were skipped: they belong to none of our five labels.
 
-## How it was collected
-- Who took the photos: TODO (names of members, one or two photos each).
-- Where: TODO (home-cooked dishes, local restaurants, a school event).
-- Device and lighting: TODO (phone model, indoor or outdoor, flash or not). Deliberately varied so we can discuss distribution shift.
-- Dates: TODO.
-- How region labels were assigned: TODO (menu section, the cook's stated origin, or the recipe source we followed). Fusion or ambiguous dishes are labelled `Other`.
-- Collection cap respected: no more than 20 samples.
+Regions: North 7, South 1, East 1, West 2, Other 2. The set is unbalanced because the restaurant is mostly North Indian /
+Pakistani; South, East and West have one or two dishes each, so their scores rest on single examples.
 
-## Consent and privacy notes
-- Every photo shows food only. No faces, hands, name tags, screens, receipts or other identifying details are in frame. TODO: confirm for every photo.
-- Photos taken at restaurants were taken at our own table. No other diners are visible. TODO: confirm.
-- Dishes cooked by a family member or friend: they agreed to the dish being photographed and described. TODO: list who agreed.
-- Photo metadata (EXIF, including GPS location) was removed before zipping. TODO: confirm.
-- Nothing was scraped or copied from another person's account or website.
-- The data is used only for this class project and is shared only with the instructor and the course staff.
+## Privacy
+Food only. No people appear in any photo. One photo (Paneer Makhani) shows the restaurant's logo.

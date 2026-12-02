@@ -71,7 +71,7 @@ def match_images(df, data_dir):
                 cands.update(inv.get(w, []))
         if not cands:
             return None
-        q = max(cands, key=lambda c: _jacc(a, fw[c]))
+        q = max(sorted(cands, key=str), key=lambda c: _jacc(a, fw[c]))   # sorted: ties resolve the same way every run
         return q if _jacc(a, fw[q]) >= 0.6 else None
 
     out = df.copy()

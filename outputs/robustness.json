@@ -1,0 +1,34 @@
+{
+  "baseline_b_per_region_f1_seed42": {
+    "North": 0.822,
+    "South": 0.868,
+    "East": 0.718,
+    "West": 0.66,
+    "Other": 0.0
+  },
+  "leakage": {
+    "n": 1735,
+    "names_with_place_word": 715,
+    "share": 0.412,
+    "by_region": {
+      "East": 0.717,
+      "North": 0.184,
+      "Other": 0.125,
+      "South": 0.417,
+      "West": 0.67
+    },
+    "course_with_region": 193,
+    "B_without_place_words": {
+      "macro_f1_mean": 0.607,
+      "macro_f1_std": 0.042,
+      "accuracy_mean": 0.735
+    }
+  },
+  "seeds": [
+    42,
+    0,
+    1,
+    2,
+    3
+  ]
+}

@@ -1,0 +1,10 @@
+model,macro_f1,accuracy
+A: majority class,0.119,0.421
+B: TF-IDF + LogReg (text only),0.614,0.793
+Tabular only (LogReg),0.334,0.429
+MLP: All three (image+text+tabular),0.53,0.713
+MLP: Drop image,0.582,0.751
+MLP: Drop text,0.337,0.471
+MLP: Drop tabular,0.616,0.716
+MLP: Image only,0.274,0.391
+MLP: Text only,0.604,0.736

@@ -3,8 +3,9 @@ __pycache__/
 .pytest_cache/
 cache/
 data/
-outputs/personal/
+outputs/personal/*.tmp
 .ipynb_checkpoints/
 *.zip
 .DS_Store
 # The trained model (models/region_model.joblib) and outputs/*.csv are committed on purpose so a clean clone can run predict_multimodal().
+

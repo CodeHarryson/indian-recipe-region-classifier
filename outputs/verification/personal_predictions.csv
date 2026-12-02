@@ -1,0 +1,18 @@
+id,dish,true,pred,confidence,correct
+1,Butter Chicken (Murgh Makhani),North,West,0.767,False
+2,Chole Bhature,North,North,0.889,True
+3,Palak Paneer,North,West,0.463,False
+4,Rajma Chawal,North,West,0.927,False
+5,Chicken Chettinad,South,South,0.996,True
+6,Idli Sambar,South,South,0.999,True
+7,Masala Dosa,South,South,0.999,True
+8,Aloo Posto,East,East,0.881,True
+9,Litti Chokha,East,West,0.877,False
+10,Macher Jhol,East,East,0.888,True
+11,Mishti Doi,East,North,0.466,False
+12,Dhokla,West,West,0.999,True
+13,Misal Pav,West,West,0.935,True
+14,Pav Bhaji,West,West,0.998,True
+15,Vada Pav,West,West,0.987,True
+16,Paneer Tikka Pizza,Other,North,0.833,False
+17,Tandoori Paneer Pasta,Other,East,0.973,False
