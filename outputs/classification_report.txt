@@ -1,0 +1,11 @@
+              precision    recall  f1-score   support
+
+       North      0.734     0.595     0.657        79
+       South      0.865     0.873     0.869       110
+        East      0.579     0.500     0.537        22
+        West      0.508     0.696     0.587        46
+       Other      0.000     0.000     0.000         4
+
+    accuracy                          0.713       261
+   macro avg      0.537     0.533     0.530       261
+weighted avg      0.725     0.713     0.714       261

@@ -1,0 +1,52 @@
+{
+  "n_usable": 1735,
+  "classes": [
+    "North",
+    "South",
+    "East",
+    "West",
+    "Other"
+  ],
+  "merge": {},
+  "class_counts": {
+    "South": 734,
+    "North": 526,
+    "West": 306,
+    "East": 145,
+    "Other": 24
+  },
+  "split": {
+    "train": 1214,
+    "val": 260,
+    "test": 261
+  },
+  "vocab": {
+    "course": [
+      "Lunch",
+      "Side Dish",
+      "Dinner",
+      "South Indian Breakfast",
+      "Dessert",
+      "Main Course",
+      "North Indian Breakfast",
+      "Snack",
+      "Appetizer",
+      "Indian Breakfast",
+      "unknown",
+      "One Pot Dish",
+      "World Breakfast"
+    ],
+    "diet": [
+      "Vegetarian",
+      "High Protein Vegetarian",
+      "Non Vegeterian",
+      "Diabetic Friendly",
+      "High Protein Non Vegetarian",
+      "Eggetarian",
+      "No Onion No Garlic (Sattvic)",
+      "Gluten Free",
+      "unknown",
+      "Vegan"
+    ]
+  }
+}

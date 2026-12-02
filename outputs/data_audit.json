@@ -1,0 +1,261 @@
+{
+  "csv_rows": 4466,
+  "image_files": 4466,
+  "filename_offset": 1,
+  "no_region": 929,
+  "no_region_plain_indian": 874,
+  "region_known": 3537,
+  "image_matched": 2469,
+  "region_known_no_image": 1567,
+  "region_and_image": 1970,
+  "duplicate_photo_rows_dropped": 235,
+  "usable": 1735,
+  "missing_values_in_usable": {
+    "name": 0,
+    "ingredients": 0,
+    "course": 17,
+    "diet": 18,
+    "prep_time": 5
+  },
+  "unplaced_cuisines": {
+    "Indian": 874,
+    "Coorg": 15,
+    "Pakistani": 11,
+    "(missing)": 8,
+    "Sri Lankan": 8,
+    "Nepalese": 5,
+    "Kongunadu": 3,
+    "Sichuan": 1,
+    "Arab": 1,
+    "Afghan": 1,
+    "African": 1,
+    "Korean": 1
+  },
+  "cuisine_to_region": [
+    {
+      "region": "East",
+      "cuisine": "Bengali Recipes",
+      "rows": 175
+    },
+    {
+      "region": "East",
+      "cuisine": "Oriya Recipes",
+      "rows": 31
+    },
+    {
+      "region": "East",
+      "cuisine": "Assamese",
+      "rows": 26
+    },
+    {
+      "region": "East",
+      "cuisine": "Bihari",
+      "rows": 24
+    },
+    {
+      "region": "East",
+      "cuisine": "North East India Recipes",
+      "rows": 20
+    },
+    {
+      "region": "East",
+      "cuisine": "Nagaland",
+      "rows": 5
+    },
+    {
+      "region": "East",
+      "cuisine": "Jharkhand",
+      "rows": 2
+    },
+    {
+      "region": "North",
+      "cuisine": "North Indian Recipes",
+      "rows": 858
+    },
+    {
+      "region": "North",
+      "cuisine": "Punjabi",
+      "rows": 87
+    },
+    {
+      "region": "North",
+      "cuisine": "Kashmiri",
+      "rows": 60
+    },
+    {
+      "region": "North",
+      "cuisine": "Awadhi",
+      "rows": 41
+    },
+    {
+      "region": "North",
+      "cuisine": "Mughlai",
+      "rows": 31
+    },
+    {
+      "region": "North",
+      "cuisine": "Himachal",
+      "rows": 19
+    },
+    {
+      "region": "North",
+      "cuisine": "Uttar Pradesh",
+      "rows": 11
+    },
+    {
+      "region": "North",
+      "cuisine": "Lucknowi",
+      "rows": 9
+    },
+    {
+      "region": "North",
+      "cuisine": "Uttarakhand-North Kumaon ",
+      "rows": 4
+    },
+    {
+      "region": "North",
+      "cuisine": "Haryana",
+      "rows": 3
+    },
+    {
+      "region": "Other",
+      "cuisine": "Fusion",
+      "rows": 16
+    },
+    {
+      "region": "Other",
+      "cuisine": "Asian",
+      "rows": 9
+    },
+    {
+      "region": "Other",
+      "cuisine": "Middle Eastern",
+      "rows": 8
+    },
+    {
+      "region": "Other",
+      "cuisine": "Continental",
+      "rows": 5
+    },
+    {
+      "region": "Other",
+      "cuisine": "Indo Chinese",
+      "rows": 5
+    },
+    {
+      "region": "Other",
+      "cuisine": "Chinese",
+      "rows": 2
+    },
+    {
+      "region": "Other",
+      "cuisine": "Thai",
+      "rows": 1
+    },
+    {
+      "region": "South",
+      "cuisine": "South Indian Recipes",
+      "rows": 667
+    },
+    {
+      "region": "South",
+      "cuisine": "Kerala Recipes",
+      "rows": 170
+    },
+    {
+      "region": "South",
+      "cuisine": "Tamil Nadu",
+      "rows": 170
+    },
+    {
+      "region": "South",
+      "cuisine": "Karnataka",
+      "rows": 136
+    },
+    {
+      "region": "South",
+      "cuisine": "Andhra",
+      "rows": 124
+    },
+    {
+      "region": "South",
+      "cuisine": "Chettinad",
+      "rows": 72
+    },
+    {
+      "region": "South",
+      "cuisine": "Mangalorean",
+      "rows": 45
+    },
+    {
+      "region": "South",
+      "cuisine": "Hyderabadi",
+      "rows": 32
+    },
+    {
+      "region": "South",
+      "cuisine": "Coastal Karnataka",
+      "rows": 15
+    },
+    {
+      "region": "South",
+      "cuisine": "North Karnataka",
+      "rows": 15
+    },
+    {
+      "region": "South",
+      "cuisine": "Udupi",
+      "rows": 13
+    },
+    {
+      "region": "South",
+      "cuisine": "Malabar",
+      "rows": 11
+    },
+    {
+      "region": "South",
+      "cuisine": "South Karnataka",
+      "rows": 10
+    },
+    {
+      "region": "West",
+      "cuisine": "Maharashtrian Recipes",
+      "rows": 154
+    },
+    {
+      "region": "West",
+      "cuisine": "Gujarati Recipes\ufeff",
+      "rows": 127
+    },
+    {
+      "region": "West",
+      "cuisine": "Rajasthani",
+      "rows": 123
+    },
+    {
+      "region": "West",
+      "cuisine": "Goan Recipes",
+      "rows": 89
+    },
+    {
+      "region": "West",
+      "cuisine": "Parsi Recipes",
+      "rows": 40
+    },
+    {
+      "region": "West",
+      "cuisine": "Konkan",
+      "rows": 32
+    },
+    {
+      "region": "West",
+      "cuisine": "Sindhi",
+      "rows": 31
+    },
+    {
+      "region": "West",
+      "cuisine": "Malvani",
+      "rows": 9
+    }
+  ]
+}

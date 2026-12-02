@@ -1,0 +1,36 @@
+seed,model,macro_f1,accuracy
+42,B: TF-IDF + LogReg (text only),0.614,0.793
+42,MLP: All three (image+text+tabular),0.53,0.713
+42,MLP: Drop image,0.582,0.751
+42,MLP: Drop text,0.337,0.471
+42,MLP: Drop tabular,0.616,0.716
+42,MLP: Image only,0.274,0.391
+42,MLP: Text only,0.604,0.736
+0,B: TF-IDF + LogReg (text only),0.62,0.801
+0,MLP: All three (image+text+tabular),0.497,0.663
+0,MLP: Drop image,0.561,0.732
+0,MLP: Drop text,0.335,0.483
+0,MLP: Drop tabular,0.591,0.701
+0,MLP: Image only,0.292,0.429
+0,MLP: Text only,0.605,0.728
+1,B: TF-IDF + LogReg (text only),0.707,0.797
+1,MLP: All three (image+text+tabular),0.539,0.716
+1,MLP: Drop image,0.653,0.751
+1,MLP: Drop text,0.393,0.475
+1,MLP: Drop tabular,0.629,0.72
+1,MLP: Image only,0.305,0.429
+1,MLP: Text only,0.632,0.736
+2,B: TF-IDF + LogReg (text only),0.69,0.801
+2,MLP: All three (image+text+tabular),0.542,0.697
+2,MLP: Drop image,0.552,0.72
+2,MLP: Drop text,0.381,0.479
+2,MLP: Drop tabular,0.544,0.701
+2,MLP: Image only,0.313,0.444
+2,MLP: Text only,0.566,0.72
+3,B: TF-IDF + LogReg (text only),0.622,0.72
+3,MLP: All three (image+text+tabular),0.505,0.674
+3,MLP: Drop image,0.529,0.713
+3,MLP: Drop text,0.319,0.46
+3,MLP: Drop tabular,0.484,0.64
+3,MLP: Image only,0.282,0.414
+3,MLP: Text only,0.519,0.705

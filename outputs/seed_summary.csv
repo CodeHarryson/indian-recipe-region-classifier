@@ -1,0 +1,8 @@
+model,macro_f1_mean,macro_f1_std,accuracy_mean,accuracy_std
+B: TF-IDF + LogReg (text only),0.651,0.044,0.782,0.035
+MLP: All three (image+text+tabular),0.523,0.02,0.693,0.024
+MLP: Drop image,0.575,0.047,0.733,0.017
+MLP: Drop text,0.353,0.032,0.474,0.009
+MLP: Drop tabular,0.573,0.059,0.696,0.032
+MLP: Image only,0.293,0.016,0.421,0.02
+MLP: Text only,0.585,0.044,0.725,0.013
