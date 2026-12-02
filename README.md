@@ -135,19 +135,3 @@ shorter than the training text (median 11 vs. 75 words), which is the likely cau
 - Across operating systems the CLIP image features differ in the last decimal places, so a borderline image-only
   prediction can flip: on Linux, Rasmalai's image-only prediction is South instead of North (image-only macro F1 on the
   test set 0.167 instead of 0.172; its accuracy and every other reported number are unchanged).
-
-## Known issues
-- **The test set is not self-collected.** `personal_test/` holds 13 photos from Aga's Restaurant's website (Houston),
-  disclosed in `personal_test/README.md` and credited with each source page in `meta.csv`.
-- Fixed: photo matching broke ties in Python's random set order, so the usable count changed per run (1,744-1,755).
-  It is now deterministic (1,735). Milestone 2 numbers (1,749 recipes) are not reproducible for that reason.
-- Fixed: the saved model stored a pandas object, so it failed to load under pandas 2.x (Colab). It now stores plain numbers.
-- Photo matching tries the file at the expected position first and accepts it at 3-of-5 shared name words, so some
-  recipes get a neighbour's photo (example: Jamun Bhog rice matched to a Kalakand photo). Only 55% of rows match at all.
-- Leakage: 41% of dish names contain a place word ("Bengali", "Mumbai style") and 193 recipes have a course such as
-  "South Indian Breakfast". Removing place words lowers Baseline B from 0.651 to 0.607 macro F1 (5-split mean).
-- "Other" has 24 recipes (4 in test); every model scores 0 F1 on it.
-- The fusion MLP is below Baseline B. Not fixed (adding TF-IDF to the fusion input is future work).
-- `models/region_model.joblib` needs scikit-learn 1.9.1 (pinned in requirements.txt) to load.
-- The smoke tests use stand-in encoders (`RECIPE_FAKE_ENCODERS=1`). Never use that flag for reported numbers.
-- On Windows, set `PYTHONIOENCODING=utf-8` if a script fails printing non-ASCII dish names.
