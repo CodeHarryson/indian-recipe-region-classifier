@@ -87,7 +87,7 @@ def test_harness_and_zip(trained, tmp_path):
     assert validate(pt) == []
     z = make_zip(pt, tmp_path / "personal_test.zip")
     pres, gap = run_personal(z, model_path=model, out_dir=tmp_path / "res", verbose=False)
-    assert len(pres) == 15 and len(gap) == 6
+    assert len(pres) == 15 and len(gap) == 7
     assert (tmp_path / "res" / "public_vs_personal.csv").exists()
 
 

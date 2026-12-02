@@ -117,6 +117,8 @@ def run_training(d, model_path=DEFAULT_MODEL_PATH, out_dir=REPO_ROOT / "outputs"
     pred = full_clf.predict(Xf)
     cm = confusion_matrix(y[te], pred, normalize="true")
     pd.DataFrame(cm, index=labels, columns=labels).round(3).to_csv(out_dir / "confusion_matrix.csv")
+    pd.DataFrame(confusion_matrix(y[te], pred, labels=range(len(labels))), index=labels, columns=labels).to_csv(
+        out_dir / "confusion_matrix_counts.csv")   # rows = true region, columns = predicted region
     (out_dir / "classification_report.txt").write_text(
         classification_report(y[te], pred, target_names=labels, digits=3, zero_division=0))
     proba = full_clf.predict_proba(Xf)
@@ -124,7 +126,7 @@ def run_training(d, model_path=DEFAULT_MODEL_PATH, out_dir=REPO_ROOT / "outputs"
     wrong = np.where(pr != y[te])[0]
     worst = wrong[np.argsort(-conf[wrong])][:10]
     pd.DataFrame([dict(name=d.iloc[te[k]]["name"], true=labels[y[te[k]]], pred=labels[pr[k]],
-                       confidence=round(float(conf[k]), 3), image=str(d.iloc[te[k]]["image_path"]))
+                       confidence=round(float(conf[k]), 3), image=Path(str(d.iloc[te[k]]["image_path"])).name)
                   for k in worst]).to_csv(out_dir / "confident_errors.csv", index=False)
 
     vocab = dict(course=d["course"].value_counts().head(15).index.tolist(),
@@ -134,7 +136,7 @@ def run_training(d, model_path=DEFAULT_MODEL_PATH, out_dir=REPO_ROOT / "outputs"
         class_counts={k: int(v) for k, v in d["region"].value_counts().items()},
         split=dict(train=len(tr), val=len(va), test=len(te)), vocab=vocab), indent=2))
 
-    joblib.dump(dict(labels=labels, merge=merge, models=models, tab=tab,
+    joblib.dump(dict(labels=labels, merge=merge, models=models, tab=tab, baseline_b=(tfidf, lr_b),
                      public_test=test.to_dict("index"), vocab=vocab), model_path)
     if verbose:
         print("saved", model_path)

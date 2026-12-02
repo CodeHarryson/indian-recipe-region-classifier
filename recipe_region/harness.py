@@ -97,6 +97,15 @@ def run_personal(path, model_path=None, out_dir=REPO_ROOT / "outputs" / "persona
                               personal_macroF1=round(f1_score(yp, pp, average="macro", labels=sorted(set(yp)),
                                                               zero_division=0), 3),
                               personal_acc=round(accuracy_score(yp, pp), 3)))
+        if "baseline_b" in bundle:   # TF-IDF + LogReg text baseline on the same personal rows
+            tfidf, lr_b = bundle["baseline_b"]
+            pp = lr_b.predict(tfidf.transform([make_text(a, b) for a, b in zip(meta["dish_name"], meta["ingredients"])]))
+            pub = bundle["public_test"].get("B: TF-IDF + LogReg (text only)", {})
+            table.append(dict(model="B: TF-IDF + LogReg (text only)", public_test_macroF1=pub.get("macro_f1"),
+                              public_test_acc=pub.get("accuracy"),
+                              personal_macroF1=round(f1_score(yp, pp, average="macro", labels=sorted(set(yp)),
+                                                              zero_division=0), 3),
+                              personal_acc=round(accuracy_score(yp, pp), 3)))
         gap = pd.DataFrame(table)
         gap["acc_gap"] = (gap["public_test_acc"] - gap["personal_acc"]).round(3)
         gap.to_csv(out_dir / "public_vs_personal.csv", index=False)
