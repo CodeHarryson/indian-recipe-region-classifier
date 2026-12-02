@@ -4,7 +4,7 @@ CIS 4397 Final Project, Team: Zeina, Perry Takyi, Abdul, Nico, Harrison.
 
 ## Disclosure
 **These photos were NOT taken by the team.** The assignment asks for 10-20 samples we collect ourselves; we did not
-have time to photograph our own dishes, so this set uses 13 photos published on the menu pages of Aga's Restaurant,
+have time to photograph our own dishes, so this set uses 12 photos published on the menu pages of Aga's Restaurant,
 Houston (agasrestaurant.com, menus read and photos downloaded on Dec 1, 2026). The page each photo came from is in
 `meta.csv` (`image_source`). We use the set only to test the model on photos from a different source than the
 training data, and we report it as an external restaurant-photo test, not as personal data.
@@ -12,7 +12,7 @@ training data, and we report it as an external restaurant-photo test, not as per
 ## What is in this zip
 ```
 personal_test/
-  images/01_daal_makhani.jpg ... 13_gobi_manchurian.jpg   13 photos, named by dish, one dish each (re-encoded, max 1024 px; metadata removed)
+  images/01_daal_makhani.jpg ... 13_gobi_manchurian.jpg   12 photos, named by dish, one dish each (re-encoded, max 1024 px; metadata removed)
   meta.csv                             one row per photo
   README.md                            this file
 ```
@@ -26,14 +26,15 @@ the source page of each photo in `meta.csv`.
 - `course`, `diet`: chosen from the public dataset's own vocabulary (e.g. "Main Course", "Non Vegeterian").
 - `total_time_min`: our estimate of a typical recipe time (the menu gives none).
 - `region_label`: decided **before** running the model, from the menu text when it states an origin (Daal Makhani
-  "Traditional North Indian", Aloo Choley "from Punjab, India", Paneer Makhani and Chicken Handi "A North Indian classic",
+  "Traditional North Indian", Aloo Choley "from Punjab, India", Chicken Handi "A North Indian classic",
   Bhel Puri "Bombay street snack") or from the dish's well-documented origin (Butter Chicken: Delhi; Chicken 65: Chennai;
   Rasmalai: Bengal; Mohanthal: Gujarat). Indo-Chinese dishes are labelled Other, as the dataset does. Column
   `label_source` records which.
 - Pakistani dishes on the menu (karahis, nihari, paya) were skipped: they belong to none of our five labels.
 
-Regions: North 7, South 1, East 1, West 2, Other 2. The set is unbalanced because the restaurant is mostly North Indian /
+Regions: North 6, South 1, East 1, West 2, Other 2. The set is unbalanced because the restaurant is mostly North Indian /
 Pakistani; South, East and West have one or two dishes each, so their scores rest on single examples.
 
 ## Privacy
-Food only. No people appear in any photo. One photo (Paneer Makhani) shows the restaurant's logo.
+Food only. No people appear in any photo. A 13th photo (Paneer Makhani, number 03) was removed because it showed the
+restaurant's logo; the numbering keeps its gap.

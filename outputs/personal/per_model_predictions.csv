@@ -1,7 +1,6 @@
 id,dish,true,All three (image+text+tabular),Drop image,Drop text,Drop tabular,Image only,Text only,B: TF-IDF + LogReg (text only)
 1,Daal Makhani,North,West,West,North,West,North,West,North
 2,Aloo Choley Masala,North,North,North,East,East,East,Other,North
-3,Paneer Makhani,North,West,West,South,West,South,West,North
 4,Chicken Handi,North,West,South,North,West,North,Other,Other
 5,Butter Chicken (Makhani),North,West,West,West,West,North,West,North
 6,Palak Paneer,North,South,South,South,South,South,West,North
