@@ -132,6 +132,9 @@ shorter than the training text (median 11 vs. 75 words), which is the likely cau
 - Tested from scratch: a fresh clone in a new virtual environment (Windows 11, Python 3.13) installs, passes the tests and
   predicts from the committed model; the Colab notebook runs end to end on Linux (Python 3.12, pandas 2.2).
 - Retraining on the real data twice gives identical results.
+- Across operating systems the CLIP image features differ in the last decimal places, so a borderline image-only
+  prediction can flip: on Linux, Rasmalai's image-only prediction is South instead of North (image-only macro F1 on the
+  test set 0.167 instead of 0.172; its accuracy and every other reported number are unchanged).
 
 ## Known issues
 - **The test set is not self-collected.** `personal_test/` holds 13 photos from Aga's Restaurant's website (Houston),
