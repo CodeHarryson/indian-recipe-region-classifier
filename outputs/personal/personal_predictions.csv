@@ -1,0 +1,14 @@
+id,dish,true,pred,confidence,correct
+1,Daal Makhani,North,West,0.932,False
+2,Aloo Choley Masala,North,North,0.84,True
+3,Paneer Makhani,North,West,0.969,False
+4,Chicken Handi,North,West,0.441,False
+5,Butter Chicken (Makhani),North,West,0.936,False
+6,Palak Paneer,North,South,0.833,False
+7,Gajar Halwa,North,West,0.839,False
+8,Chicken 65,South,South,0.908,True
+9,Rasmalai,East,South,0.725,False
+10,Bhel Puri Chaat,West,East,0.445,False
+11,Mohanthal,West,West,0.924,True
+12,Paneer Chili,Other,Other,0.655,True
+13,Gobi Manchurian,Other,East,0.633,False

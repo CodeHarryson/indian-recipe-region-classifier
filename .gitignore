@@ -3,7 +3,7 @@ __pycache__/
 .pytest_cache/
 cache/
 data/
-outputs/personal/
+outputs/personal/*.tmp
 .ipynb_checkpoints/
 *.zip
 .DS_Store
