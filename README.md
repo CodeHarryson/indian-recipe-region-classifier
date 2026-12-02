@@ -66,11 +66,11 @@ ablation model and Baseline B: public test macro F1 and accuracy next to test-se
 `personal_summary.json`. Collection notes: `personal_test/README.md`.
 
 ## Demo in Google Colab
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CodeHarryson/indian-recipe-region-classifier/blob/demo-data/notebooks/demo_colab.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CodeHarryson/indian-recipe-region-classifier/blob/main/notebooks/demo_colab.ipynb)
 
 `notebooks/demo_colab.ipynb` clones this repo (test photos included), installs the two packages Colab lacks, then runs
 `predict_multimodal()`, the photo lookup and the harness with the photos shown inline. Run the two setup cells a few
-minutes early (encoder download about 650 MB). Once the `demo-data` pull request is merged, use `main` in the link.
+minutes early (encoder download about 650 MB).
 `notebooks/demo_final.ipynb` is the same demo for a local install (run it from the repo with the `.venv` kernel).
 
 ## 4. Demo lookup (`demo_verification/`)
