@@ -93,6 +93,21 @@ python -m recipe_region.harness personal_test.zip      # once the personal set e
 Expected: the prediction prints a region, confidence and five probabilities. Report OS, Python version and the output
 in `docs/STATUS.md`. Optional full retrain: `python -m recipe_region.train --kaggle` should reproduce `outputs/results_test.csv`.
 
+## 6. Demo lookup (`demo_verification/`)
+`demo_verification/` holds 17 labeled reference photos (4 North, 3 South, 4 East, 4 West, 2 Other) with a `meta.csv` of recipe
+details. `recipe_region/lookup.py` matches an input photo to the closest reference photo with CLIP (cosine similarity,
+threshold 0.90), reads that row's name, ingredients, course, diet and time, and passes them to `predict_multimodal()`:
+```bash
+python predict_multimodal.py --image demo_verification/images/07_masala_dosa.jpg --lookup demo_verification
+```
+```python
+from recipe_region.lookup import predict_with_lookup
+predict_with_lookup("photo.jpg")   # {'matched': True, 'dish': 'Masala Dosa', 'similarity': 1.0, 'reference_label': 'South', 'prediction': {...}}
+```
+It recognises the same photo (re-sized, cropped and recompressed copies scored at least 0.91; different dishes at most 0.88).
+A different photo of the same dish usually gets `matched: False`. The row's `region_label` is only returned as
+`reference_label`; the model never sees it. This is a demo set, not the personal test set.
+
 ## Repo map
 | path | what |
 |---|---|
@@ -103,6 +118,7 @@ in `docs/STATUS.md`. Optional full retrain: `python -m recipe_region.train --kag
 | `tests/` | offline smoke tests |
 | `scripts/` | `data_audit.py` (filter counts), `robustness.py` (5-split ablation, leakage check) |
 | `models/`, `outputs/` | trained model bundle and every result file used in the report |
+| `demo_verification/` | 17 labeled reference photos + meta.csv for the demo lookup |
 | `docs/` | status, demo plan, personal test plan |
 
 ## Results (final run, 1,735 usable recipes, seed-42 test split of 261)

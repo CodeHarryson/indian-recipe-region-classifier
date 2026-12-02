@@ -97,3 +97,27 @@ def test_validator_catches_problems(tmp_path):
                        total_time_min=5, region_label="Mars")]).to_csv(tmp_path / "meta.csv", index=False)
     probs = " ".join(validate(tmp_path))
     assert "image not found" in probs and "region_label" in probs and "README" in probs and "1 samples" in probs
+
+
+def test_lookup_matches_same_photo_and_ignores_unknown(trained, tmp_path):
+    from recipe_region.lookup import find_match, predict_with_lookup
+    _, model, _, d = trained
+    ref = tmp_path / "ref"
+    (ref / "images").mkdir(parents=True)
+    rows = []
+    for k, (_, r) in enumerate(d.groupby("region").head(1).iterrows()):
+        f = f"{k:02d}.jpg"
+        Image.open(r["image_path"]).save(ref / "images" / f)
+        rows.append(dict(id=k, image_file=f, dish_name=r["name"], ingredients=r["ingredients"], course="Lunch",
+                         diet="Vegetarian", total_time_min=30, n_ingredients=3, region_label=r["region"]))
+    pd.DataFrame(rows).to_csv(ref / "meta.csv", index=False)
+    target = rows[2]
+    got = find_match(ref / "images" / target["image_file"], ref, min_similarity=0.999)
+    assert got["match"]["dish_name"] == target["dish_name"] and got["similarity"] >= 0.999
+    out = predict_with_lookup(ref / "images" / target["image_file"], ref, min_similarity=0.999, model_path=model)
+    assert out["matched"] and out["reference_label"] == target["region_label"]
+    assert out["prediction"]["region"] in out["prediction"]["probabilities"]
+    assert "region_label" not in out["details"]            # the label is never passed to the model
+    unknown = tmp_path / "unknown.jpg"
+    Image.new("RGB", (32, 32), (255, 0, 255)).save(unknown)
+    assert predict_with_lookup(unknown, ref, min_similarity=0.999, model_path=model)["matched"] is False
