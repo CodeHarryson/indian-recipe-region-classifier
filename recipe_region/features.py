@@ -43,7 +43,8 @@ class TabularFeaturizer:
 
     def fit(self, df):
         num = df[self.NUM].apply(pd.to_numeric, errors="coerce")
-        self.med_ = num.median().fillna(0.0)
+        # plain floats, not a pandas Series: the saved model must load under any pandas version (Colab ships pandas 2.x)
+        self.med_ = {k: float(v) for k, v in num.median().fillna(0.0).items()}
         self.scaler_ = StandardScaler().fit(num.fillna(self.med_))
         self.ohe_ = OneHotEncoder(handle_unknown="ignore", sparse_output=False).fit(df[self.CAT].astype(str))
         return self
