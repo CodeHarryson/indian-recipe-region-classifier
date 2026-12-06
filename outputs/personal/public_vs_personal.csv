@@ -1,8 +1,8 @@
 model,public_test_macroF1,public_test_acc,personal_macroF1,personal_acc,acc_gap
-All three (image+text+tabular),0.53,0.713,0.348,0.333,0.38
-Drop image,0.582,0.751,0.337,0.333,0.418
-Drop text,0.337,0.471,0.073,0.167,0.304
-Drop tabular,0.616,0.716,0.257,0.25,0.466
-Image only,0.274,0.391,0.2,0.333,0.058
-Text only,0.604,0.736,0.178,0.167,0.569
-B: TF-IDF + LogReg (text only),0.614,0.793,0.808,0.833,-0.04
+All three (image+text+tabular),0.53,0.713,0.517,0.444,0.269
+Drop image,0.582,0.751,0.5,0.444,0.307
+Drop text,0.337,0.471,0.1,0.222,0.249
+Drop tabular,0.616,0.716,0.433,0.333,0.383
+Image only,0.274,0.391,0.275,0.444,-0.053
+Text only,0.604,0.736,0.333,0.222,0.514
+B: TF-IDF + LogReg (text only),0.614,0.793,0.922,0.889,-0.096
