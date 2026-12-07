@@ -99,6 +99,8 @@ A different photo of the same dish usually gets `matched: False`. The row's `reg
 | `personal_test/` | the test set: 12 photos, `meta.csv`, collection README |
 | `demo_verification/` | 17 labeled reference photos + `meta.csv` for the demo lookup |
 | `notebooks/` | `demo_colab.ipynb` (Google Colab demo), `demo_final.ipynb` (same demo, local) |
+| `notebooks/demo_colab_executed.ipynb` | `demo_colab.ipynb` run top to bottom in Colab, saved with outputs |
+| `notebooks/demo_presentation.ipynb` | short Colab notebook for the live demo (A, B, C) |
 | `scripts/` | `data_audit.py` (filter counts), `robustness.py` (5-split ablation, leakage check) |
 | `tests/` | offline smoke tests (stand-in encoders, synthetic data) |
 
