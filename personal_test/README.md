@@ -1,4 +1,4 @@
-# Test set: 9 restaurant menu photos and 3 photos supplied by a teammate
+# Test set: 9 menu photos from Aga's Restaurant and 3 photos supplied by the team
 
 CIS 4397 Final Project, Team: Zeina, Perry Takyi, Abdul, Nico, Harrison.
 
@@ -6,13 +6,12 @@ CIS 4397 Final Project, Team: Zeina, Perry Takyi, Abdul, Nico, Harrison.
 The set has 12 photos from two sources.
 
 - **9 menu photos from Aga's Restaurant, Houston** (ids 1-13, gaps in the numbering). The team visited the restaurant and
-  used its menu; the photo files are the restaurant's own menu photos, published on agasrestaurant.com (downloaded on
-  Dec 1, 2026). **The team did not take these photos.** The page each photo came from is in `meta.csv` (`image_source`).
-- **3 photos supplied by a teammate** (ids 14-16: butter chicken with naan and rice, Malwani chicken curry, chicken tikka
-  masala), reported by the team as taken by a teammate who is a professional photographer. We were not given the camera
-  originals: the files are 736 px wide with no camera metadata (no EXIF), and the metadata of the Malwani chicken curry
-  file tags it as AI-generated media. We kept the files as supplied and record this here, so a reader can judge how
-  personal this part of the set is.
+  used its menu, but the photo files are the restaurant's own, published on agasrestaurant.com (downloaded on
+  Dec 1, 2026). The page each photo came from is in `meta.csv` (`image_source`).
+- **3 photos supplied by the team** (ids 14-16: butter chicken with naan and rice, Malwani chicken curry, chicken tikka
+  masala), which the team reports taking at different restaurants. We do not have the camera originals: the files are
+  736 px wide with no camera metadata (no EXIF), and the metadata of the Malwani chicken curry file tags it as
+  AI-generated media. We kept the files as supplied and record this here.
 
 We use the set to test the model on photos from a different source than the training data.
 
