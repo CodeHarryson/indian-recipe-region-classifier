@@ -126,7 +126,7 @@ Data reduction (`python scripts/data_audit.py`, writes `outputs/data_audit.json`
 4,466 rows → −929 no region (874 plain "Indian") → −1,567 no matching photo → −235 duplicate photo → **1,735 usable**
 (South 734, North 526, West 306, East 145, Other 24).
 
-Test-set results (12 photos: 9 restaurant menu photos not taken by the team, 3 supplied by a teammate): `outputs/personal/`. Fusion MLP 0.417 accuracy
+Test-set results (12 photos: 9 menu photos from Aga's Restaurant, 3 supplied by the team): `outputs/personal/`. Fusion MLP 0.417 accuracy
 (macro F1 0.507), text-only MLP 0.250, Baseline B 0.833 (macro F1 0.764). Our menu-style ingredient text is much
 shorter than the training text (median 11 vs. 75 words), which is the likely cause (`outputs/personal/text_shift.json`).
 
