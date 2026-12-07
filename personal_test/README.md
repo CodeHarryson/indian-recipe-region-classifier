@@ -1,18 +1,25 @@
-# External test set: restaurant website photos (substitute for a personal set)
+# Test set: 9 restaurant menu photos and 3 photos supplied by a teammate
 
 CIS 4397 Final Project, Team: Zeina, Perry Takyi, Abdul, Nico, Harrison.
 
 ## Disclosure
-**These photos were NOT taken by the team.** The assignment asks for 10-20 samples we collect ourselves; we did not
-have time to photograph our own dishes, so this set uses 9 photos published on the menu pages of Aga's Restaurant,
-Houston (agasrestaurant.com, menus read and photos downloaded on Dec 1, 2026). The page each photo came from is in
-`meta.csv` (`image_source`). We use the set only to test the model on photos from a different source than the
-training data, and we report it as an external restaurant-photo test, not as personal data.
+The set has 12 photos from two sources.
+
+- **9 menu photos from Aga's Restaurant, Houston** (ids 1-13, gaps in the numbering). The team visited the restaurant and
+  used its menu; the photo files are the restaurant's own menu photos, published on agasrestaurant.com (downloaded on
+  Dec 1, 2026). **The team did not take these photos.** The page each photo came from is in `meta.csv` (`image_source`).
+- **3 photos supplied by a teammate** (ids 14-16: butter chicken with naan and rice, Malwani chicken curry, chicken tikka
+  masala), reported by the team as taken by a teammate who is a professional photographer. We were not given the camera
+  originals: the files are 736 px wide with no camera metadata (no EXIF), and the metadata of the Malwani chicken curry
+  file tags it as AI-generated media. We kept the files as supplied and record this here, so a reader can judge how
+  personal this part of the set is.
+
+We use the set to test the model on photos from a different source than the training data.
 
 ## What is in this zip
 ```
 personal_test/
-  images/01_daal_makhani.jpg ... 13_gobi_manchurian.jpg   9 photos, named by dish, one dish each (re-encoded, max 1024 px; metadata removed)
+  images/01_daal_makhani.jpg ... 16_chicken_tikka_masala.jpg   12 photos, named by dish, one dish each (menu photos re-encoded, max 1024 px, metadata removed; ids 14-16 as supplied)
   meta.csv                             one row per photo
   README.md                            this file
 ```
@@ -31,9 +38,9 @@ the source page of each photo in `meta.csv`.
   `label_source` records which.
 - Pakistani dishes on the menu (karahis, nihari, paya) were skipped: they belong to none of our five labels.
 
-Regions: North 5, South 1, West 1, Other 2, East 0. The set is unbalanced because the restaurant is mostly North Indian /
-Pakistani; South and West have one dish each and East has none, so their scores rest on single examples.
-With 9 photos the set is one short of the assignment's 10 to 20; `recipe_region.personal validate` reports that.
+Regions: North 7, West 2, Other 2, South 1, East 0. The set is unbalanced because the restaurant is mostly North Indian /
+Pakistani; South has one dish and East has none, so their scores rest on single examples.
+The set has 12 samples, inside the assignment's 10 to 20 (`recipe_region.personal validate` passes).
 
 ## Privacy
 Food only. No people appear in any photo. Paneer Makhani (number 03) was removed because its photo showed the restaurant's logo.

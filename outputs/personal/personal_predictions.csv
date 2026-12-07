@@ -8,3 +8,6 @@ id,dish,true,pred,confidence,correct
 11,Mohanthal,West,West,0.924,True
 12,Paneer Chili,Other,Other,0.655,True
 13,Gobi Manchurian,Other,East,0.633,False
+14,"Butter Chicken (home, with naan and rice)",North,West,0.894,False
+15,Malwani Chicken Curry,West,West,0.931,True
+16,Chicken Tikka Masala,North,West,0.529,False
