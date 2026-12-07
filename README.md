@@ -96,7 +96,7 @@ A different photo of the same dish usually gets `matched: False`. The row's `reg
 | `recipe_region/` | package: `data.py` (load, photo matching, region map), `features.py`, `train.py`, `predict.py`, `harness.py` (upload/run harness), `personal.py` (validate + zip), `lookup.py` (demo photo lookup) |
 | `models/region_model.joblib` | the trained model (scikit-learn 1.9.1) |
 | `outputs/` | every result file used in the report: public split, `personal/` (test set), `verification/` (demo set) |
-| `personal_test/` | the test set: 12 photos (9 restaurant menu photos, 3 supplied by a teammate), `meta.csv`, collection README |
+| `personal_test/` | the test set: 12 photos, `meta.csv`, collection README |
 | `demo_verification/` | 17 labeled reference photos + `meta.csv` for the demo lookup |
 | `notebooks/` | `demo_colab.ipynb` (Google Colab demo), `demo_final.ipynb` (same demo, local) |
 | `scripts/` | `data_audit.py` (filter counts), `robustness.py` (5-split ablation, leakage check) |
